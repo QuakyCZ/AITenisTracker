@@ -1,0 +1,12 @@
+.app-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app-shell h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
