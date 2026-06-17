@@ -1,12 +1,128 @@
 .app-shell {
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
+  padding: 32px;
+  background:
+    linear-gradient(135deg, rgb(241 248 245 / 92%), rgb(249 250 251 / 96%)),
+    url('./assets/hero.png') center / cover;
 }
 
 .app-shell h1 {
   margin: 0;
-  font-size: 2.5rem;
+  font-size: clamp(2.25rem, 9vw, 4.75rem);
   line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.scoreboard {
+  width: min(100%, 880px);
+  min-height: calc(100svh - 64px);
+  margin: 0 auto;
+  display: grid;
+  align-content: center;
+  gap: 28px;
+}
+
+.scoreboard__header {
+  display: grid;
+  gap: 10px;
+}
+
+.scoreboard__eyebrow {
+  margin: 0;
+  color: #24624b;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scoreboard__score {
+  width: 100%;
+  min-height: 128px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #101828;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 8px 8px 0 #101828;
+  color: #101828;
+  font-size: clamp(2.25rem, 8vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.player {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 92%);
+}
+
+.player__name {
+  color: #101828;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.player__points {
+  color: #475467;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #24624b;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+button:hover {
+  background: #184735;
+}
+
+button:focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 3px;
+}
+
+.scoreboard__reset {
+  width: min(100%, 220px);
+  background: #101828;
+}
+
+.scoreboard__reset:hover {
+  background: #344054;
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  .scoreboard {
+    min-height: calc(100svh - 40px);
+  }
+
+  .players {
+    grid-template-columns: 1fr;
+  }
+
+  .scoreboard__score {
+    min-height: 104px;
+    box-shadow: 5px 5px 0 #101828;
+  }
 }
