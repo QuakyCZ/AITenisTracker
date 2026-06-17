@@ -18,12 +18,15 @@
   min-height: calc(100svh - 64px);
   margin: 0 auto;
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 28px;
+  padding: 48px 0;
 }
 
 .scoreboard__header {
-  display: grid;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
   gap: 10px;
 }
 
@@ -36,19 +39,97 @@
   text-transform: uppercase;
 }
 
+.scoreboard__add {
+  width: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border: 2px solid #101828;
+  background: #f4c542;
+  color: #101828;
+  box-shadow: 5px 5px 0 #101828;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.scoreboard__add:hover {
+  background: #f7d66f;
+}
+
+.create-game {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px;
+  border: 2px solid #101828;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 5px 5px 0 #101828;
+}
+
+.create-game label {
+  display: grid;
+  gap: 8px;
+  color: #101828;
+  font-weight: 800;
+}
+
+.create-game input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #98a2b3;
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #101828;
+  font: inherit;
+  font-weight: 700;
+}
+
+.create-game input:focus {
+  border-color: #24624b;
+  outline: 3px solid #f4c542;
+  outline-offset: 1px;
+}
+
+.games {
+  display: grid;
+  gap: 24px;
+}
+
+.game {
+  display: grid;
+  gap: 20px;
+}
+
+.game__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.game__header h2 {
+  margin: 0;
+  color: #101828;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  line-height: 1.1;
+}
+
 .scoreboard__score {
   width: 100%;
   min-height: 128px;
   display: grid;
   place-items: center;
+  padding: 18px;
   border: 2px solid #101828;
   border-radius: 8px;
   background: #ffffff;
   box-shadow: 8px 8px 0 #101828;
   color: #101828;
-  font-size: clamp(2.25rem, 8vw, 5rem);
+  font-size: clamp(2rem, 7vw, 4.75rem);
   font-weight: 900;
   line-height: 1;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
@@ -71,6 +152,7 @@
   color: #101828;
   font-size: 1.375rem;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .player__points {
@@ -99,13 +181,68 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-.scoreboard__reset {
-  width: min(100%, 220px);
+.game__reset {
+  width: min(100%, 120px);
   background: #101828;
 }
 
-.scoreboard__reset:hover {
+.game__reset:hover {
   background: #344054;
+}
+
+.reward {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(16 24 40 / 62%);
+}
+
+.reward__panel {
+  position: relative;
+  width: min(100%, 420px);
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 2px solid #101828;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 8px 8px 0 #101828;
+}
+
+.reward__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  min-height: 40px;
+  border: 2px solid #101828;
+  background: #ffffff;
+  color: #101828;
+  line-height: 1;
+}
+
+.reward__close:hover {
+  background: #f4c542;
+}
+
+.reward__gif {
+  width: 100%;
+  aspect-ratio: 18 / 11;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #101828;
+}
+
+.reward__label {
+  margin: 0;
+  color: #101828;
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
 }
 
 @media (max-width: 680px) {
@@ -115,6 +252,23 @@ button:focus-visible {
 
   .scoreboard {
     min-height: calc(100svh - 40px);
+    padding: 28px 0;
+  }
+
+  .scoreboard__header {
+    align-items: center;
+  }
+
+  .scoreboard__add {
+    width: 50px;
+    min-width: 50px;
+    min-height: 50px;
+    box-shadow: 4px 4px 0 #101828;
+  }
+
+  .create-game {
+    grid-template-columns: 1fr;
+    box-shadow: 4px 4px 0 #101828;
   }
 
   .players {
@@ -123,6 +277,14 @@ button:focus-visible {
 
   .scoreboard__score {
     min-height: 104px;
+    box-shadow: 5px 5px 0 #101828;
+  }
+
+  .reward {
+    padding: 18px;
+  }
+
+  .reward__panel {
     box-shadow: 5px 5px 0 #101828;
   }
 }

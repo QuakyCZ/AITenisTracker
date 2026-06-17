@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "tennis-helper": "git+https://github.com/QuakyCZ/AITennisTrackerHelper.git"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
