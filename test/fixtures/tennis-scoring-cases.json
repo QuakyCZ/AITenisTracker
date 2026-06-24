@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "description": "Inspector-owned input/output fixtures for the Tennis Scoring kata. Each case starts from a fresh game and applies points in order.",
+  "cases": [
+    {
+      "name": "initial score",
+      "category": "basic",
+      "points": [],
+      "expected": "Love-All"
+    },
+    {
+      "name": "single point player1",
+      "category": "basic",
+      "points": ["player1"],
+      "expected": "15-Love"
+    },
+    {
+      "name": "single point player2",
+      "category": "basic",
+      "points": ["player2"],
+      "expected": "Love-15"
+    },
+    {
+      "name": "15 all",
+      "category": "all",
+      "points": ["player1", "player2"],
+      "expected": "15-All"
+    },
+    {
+      "name": "30 love",
+      "category": "basic",
+      "points": ["player1", "player1"],
+      "expected": "30-Love"
+    },
+    {
+      "name": "love 30",
+      "category": "basic",
+      "points": ["player2", "player2"],
+      "expected": "Love-30"
+    },
+    {
+      "name": "30 all grouped order",
+      "category": "all",
+      "points": ["player1", "player1", "player2", "player2"],
+      "expected": "30-All"
+    },
+    {
+      "name": "30 all alternating order",
+      "category": "order-independence",
+      "points": ["player1", "player2", "player1", "player2"],
+      "expected": "30-All"
+    },
+    {
+      "name": "40 love",
+      "category": "basic",
+      "points": ["player1", "player1", "player1"],
+      "expected": "40-Love"
+    },
+    {
+      "name": "love 40",
+      "category": "basic",
+      "points": ["player2", "player2", "player2"],
+      "expected": "Love-40"
+    },
+    {
+      "name": "40 15",
+      "category": "basic",
+      "points": ["player1", "player1", "player1", "player2"],
+      "expected": "40-15"
+    },
+    {
+      "name": "15 40",
+      "category": "basic",
+      "points": ["player2", "player2", "player2", "player1"],
+      "expected": "15-40"
+    },
+    {
+      "name": "40 30",
+      "category": "basic",
+      "points": ["player1", "player1", "player2", "player1", "player2"],
+      "expected": "40-30"
+    },
+    {
+      "name": "30 40",
+      "category": "basic",
+      "points": ["player2", "player2", "player1", "player2", "player1"],
+      "expected": "30-40"
+    },
+    {
+      "name": "first deuce grouped order",
+      "category": "deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "first deuce alternating order",
+      "category": "order-independence",
+      "points": ["player1", "player2", "player1", "player2", "player1", "player2"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "advantage player1 from deuce",
+      "category": "advantage",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player1"],
+      "expected": "Advantage player1"
+    },
+    {
+      "name": "advantage player2 from deuce",
+      "category": "advantage",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player2"],
+      "expected": "Advantage player2"
+    },
+    {
+      "name": "advantage player1 returns to deuce",
+      "category": "deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player1", "player2"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "advantage player2 returns to deuce",
+      "category": "deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player2", "player1"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "win player1 love game",
+      "category": "win",
+      "points": ["player1", "player1", "player1", "player1"],
+      "expected": "Win for player1"
+    },
+    {
+      "name": "win player2 love game",
+      "category": "win",
+      "points": ["player2", "player2", "player2", "player2"],
+      "expected": "Win for player2"
+    },
+    {
+      "name": "win player1 at 4 1",
+      "category": "win",
+      "points": ["player1", "player1", "player1", "player2", "player1"],
+      "expected": "Win for player1"
+    },
+    {
+      "name": "win player2 at 1 4",
+      "category": "win",
+      "points": ["player2", "player2", "player2", "player1", "player2"],
+      "expected": "Win for player2"
+    },
+    {
+      "name": "win player1 at 4 2",
+      "category": "win",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player1"],
+      "expected": "Win for player1"
+    },
+    {
+      "name": "win player2 at 2 4",
+      "category": "win",
+      "points": ["player2", "player2", "player2", "player1", "player1", "player2"],
+      "expected": "Win for player2"
+    },
+    {
+      "name": "win player1 after deuce",
+      "category": "win",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player1", "player1"],
+      "expected": "Win for player1"
+    },
+    {
+      "name": "win player2 after deuce",
+      "category": "win",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player2", "player2"],
+      "expected": "Win for player2"
+    },
+    {
+      "name": "two deuce cycles ending in deuce",
+      "category": "long-deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player1", "player2", "player1", "player2"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "three deuce cycles ending in deuce",
+      "category": "long-deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player1", "player2", "player1", "player2", "player1", "player2"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "three deuce cycles ending in advantage player1",
+      "category": "long-deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player1", "player2", "player1", "player2", "player1"],
+      "expected": "Advantage player1"
+    },
+    {
+      "name": "three deuce cycles ending in advantage player2",
+      "category": "long-deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player2", "player1", "player2", "player1", "player2"],
+      "expected": "Advantage player2"
+    },
+    {
+      "name": "player2 repeated advantage returns to deuce",
+      "category": "long-deuce",
+      "points": ["player1", "player1", "player1", "player2", "player2", "player2", "player2", "player1", "player2", "player1", "player2", "player1"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "high deuce at 8 8",
+      "category": "high-score",
+      "points": ["player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2"],
+      "expected": "Deuce"
+    },
+    {
+      "name": "high advantage player1 at 9 8",
+      "category": "high-score",
+      "points": ["player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1"],
+      "expected": "Advantage player1"
+    },
+    {
+      "name": "high advantage player2 at 8 9",
+      "category": "high-score",
+      "points": ["player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player2"],
+      "expected": "Advantage player2"
+    },
+    {
+      "name": "high win player1 at 10 8",
+      "category": "high-score",
+      "points": ["player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player1"],
+      "expected": "Win for player1"
+    },
+    {
+      "name": "high win player2 at 8 10",
+      "category": "high-score",
+      "points": ["player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player1", "player2", "player2", "player2"],
+      "expected": "Win for player2"
+    }
+  ]
+}
